@@ -24,9 +24,16 @@ header{padding:20px max(4vw,14px) 0;border-bottom:1px solid var(--line)}
 h1{font-size:clamp(26px,4vw,38px);line-height:1.05;margin:0;text-wrap:balance;letter-spacing:-.01em}
 .brand{display:flex;align-items:center;gap:12px;margin-bottom:6px}.logo{width:clamp(40px,5vw,52px);height:auto;flex:none}
 .sub{color:var(--muted);margin:0 0 10px;font-size:16px}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav button{border:0;background:none;padding:10px 16px;font:600 17px inherit;font-family:inherit;color:var(--muted);border-bottom:3px solid transparent;cursor:pointer;min-height:44px}
-nav button.on{color:var(--ink);border-bottom-color:var(--blue)}
+nav{position:sticky;top:0;z-index:6;display:flex;gap:6px;padding:10px max(4vw,14px) 0;background:var(--bg);border-bottom:3px solid var(--blue);box-shadow:0 6px 10px -8px rgba(0,0,0,.25)}
+nav button{flex:1 1 0;max-width:320px;display:flex;align-items:center;gap:10px;text-align:left;border:1.5px solid var(--line);border-bottom:0;border-radius:10px 10px 0 0;background:var(--panel);padding:10px 14px;font-family:inherit;color:var(--muted);cursor:pointer;min-height:56px}
+nav button:hover{background:var(--card);color:var(--ink)}
+nav .tn{flex:none;display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;border:2px solid currentColor;font:700 16px/1 inherit;font-family:inherit}
+nav .tt{display:flex;flex-direction:column;line-height:1.2}nav .tt b{font-size:18px;font-weight:700}nav .tt small{font-size:13.5px;font-weight:400;margin-top:2px}
+nav button.on{background:var(--blue);border-color:var(--blue);color:#fff}
+nav button.on .tn{background:#fff;color:var(--blue);border-color:#fff}
+header{border-bottom:0}
+@media(max-width:600px){nav{gap:4px;padding:8px 8px 0}nav button{flex-direction:column;gap:4px;padding:8px 4px;text-align:center;min-height:62px}nav .tt small{display:none}nav .tt b{font-size:15px}nav .tn{width:24px;height:24px;font-size:13px}}
+@media print{nav{display:none}}
 main{padding:16px max(4vw,14px) 40px;max-width:1440px}
 section{display:none}section.on{display:block}
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
@@ -34,7 +41,7 @@ button.b{font:600 15px inherit;font-family:inherit;min-height:44px;padding:0 14p
 button.b.p{background:var(--blue);color:#fff;border-color:var(--blue)}
 button.b.on{outline:3px solid var(--blue);outline-offset:1px}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
-textarea{width:100%;font:14.5px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+textarea{width:100%;display:block;font:14.5px/1.45 ui-monospace,Menlo,Consolas,monospace;padding:10px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
 .free{font-family:inherit;font-size:16px}
 label{font-size:14px;color:var(--muted);display:block;margin-top:8px}
 input,select{font:16px inherit;font-family:inherit;width:100%;min-height:40px;padding:4px 8px;border:1.5px solid #b9a98a;border-radius:6px;background:#fff;color:var(--ink)}
@@ -42,6 +49,9 @@ input[type=number]:placeholder-shown{background:#fff8dc;border-style:dashed;bord
 input[type=number]{font-variant-numeric:tabular-nums}
 label{font-weight:600}
 input[type=checkbox]{width:22px;min-height:22px;vertical-align:middle}
+.grid2 textarea{height:270px;resize:vertical;font-size:15px}
+.grid2 .b{min-height:40px}
+select{height:40px}.lvg input,.lvg select{min-height:36px;height:36px}
 h2{font-size:22px;margin:18px 0 6px;line-height:1.2}
 h3{font-size:17px;margin:0 0 4px}
 .note{font-size:14px;color:var(--muted)}
@@ -59,7 +69,7 @@ h3{font-size:17px;margin:0 0 4px}
 .tpl b{display:block;font-size:18px}
 .tpl span{font-size:14px;color:var(--muted)}
 .tpl.on{box-shadow:inset 0 0 0 2px var(--blue)}
-.tplw{display:flex;flex-direction:column;gap:6px}.tplw .tpl{flex:1}
+.tplw{display:grid;grid-template-rows:1fr auto;gap:6px}@supports (grid-template-rows:subgrid){#tpls .tplw{grid-row:span 2;grid-template-rows:subgrid;row-gap:6px}}.tplw .tpl{height:100%}#pTpls .tplw{grid-template-rows:1fr}
 .tplx{align-self:flex-start;background:none;border:0;color:var(--blue);font:600 14px inherit;font-family:inherit;text-decoration:underline;cursor:pointer;min-height:32px;padding:0 4px}
 .grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
 .mapwrap{position:relative}
@@ -76,7 +86,7 @@ svg text{font-family:"Source Sans 3",Arial,sans-serif}
 .card+.card{margin-top:12px}
 .lv{padding:10px 0;border-bottom:1px solid var(--line)}
 .lv b{display:block;font-size:15px}
-.lvg{display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:6px}
+.lvg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px 8px}.lvg label.w2{grid-column:span 2}
 .lvg label{margin-top:4px;font-size:12.5px;line-height:1.2;justify-content:flex-start}.lvg label>span.t{min-height:2.5em;display:block}
 .lvg input{min-height:36px;margin-top:3px}
 .lvg small{display:block;color:var(--muted);font-size:12.5px}
@@ -86,7 +96,7 @@ svg text{font-family:"Source Sans 3",Arial,sans-serif}
 .kpi b{display:block;font-size:clamp(24px,3vw,32px);line-height:1.15;margin:2px 0}
 .kpi .d{display:block}
 .d{font-size:14px;font-weight:600}
-.fig{position:relative;height:240px;margin:4px 0 14px}.pmap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:6px 0}.pmap svg{display:block}.ptl{margin:4px 0 12px}.pins{margin:6px 0 14px;padding-left:20px;max-width:90ch}.pins li{margin:4px 0}.ptab td input{min-width:5.5em}.ptab td select{min-width:10em}.pidea{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-size:15.5px;margin:0;cursor:pointer;max-width:900px}.pidea input{width:20px;min-height:20px;margin-top:3px}.pidea .pt{display:block;font-size:16.5px}.pidea .pm{display:block;margin:2px 0}.pidea .note{display:block;margin:0}.tl{position:relative;margin:4px 0 10px}.tl>svg{display:block;width:100%;height:100%}
+.fig{position:relative;height:240px;margin:4px 0 14px}.pmap{overflow-x:auto;border:1px solid var(--line);border-radius:8px;background:var(--card);margin:6px 0}.pmap svg{display:block}.ptl{margin:4px 0 12px}.cover{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:10px 14px;margin:10px 0 4px;max-width:900px;font-size:15px}.cover ul{margin:4px 0 0;padding-left:20px;columns:2 300px;column-gap:28px}.cover li{margin:2px 0;break-inside:avoid}.pins{margin:6px 0 14px;padding-left:20px;max-width:90ch}.pins li{margin:4px 0}#pRoles th,#pRoles td,#pSteps th,#pSteps td,#tatTable th,#tatTable td{text-align:left;vertical-align:middle}#pRoles th,#pSteps th,#tatTable th{vertical-align:bottom}#pRoles input[data-pf=name]{min-width:14em}#pRoles input[type=number]{max-width:170px}#pSteps input[data-pf=name]{min-width:16em}#pSteps input[type=number]{width:86px}#pSteps select{min-width:11.5em}#pSteps td:last-child{white-space:nowrap}.pidea{display:grid;grid-template-columns:26px minmax(0,1fr);gap:10px;padding:10px 0;border-top:1px solid var(--line);color:var(--ink);font-size:15.5px;margin:0;cursor:pointer;max-width:900px}.pidea input{width:20px;min-height:20px;margin-top:3px}.pidea .pt{display:block;font-size:16.5px}.pidea .pm{display:block;margin:2px 0}.pidea .note{display:block;margin:0}.tl{position:relative;margin:4px 0 10px}.tl>svg{display:block;width:100%;height:100%}
 .driver{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--red);border-radius:8px;padding:10px 12px;margin:8px 0 10px;max-width:760px}
 .driver.good{border-left-color:var(--green)}.attr{display:grid;grid-template-columns:minmax(7em,14em) minmax(0,1fr);gap:6px 10px;align-items:center;font-size:14px;max-width:760px;margin:0 0 14px}.attr .top{font-weight:700;color:var(--red)}@media(max-width:600px){.attr{grid-template-columns:minmax(5.5em,8.5em) minmax(0,1fr);font-size:13px}}
 .attr .ab{display:flex;align-items:center;gap:0;margin:1px 0}.attr .ab i{display:block;height:11px}.attr .ab span{font-size:12.5px;color:var(--muted);margin-left:6px;white-space:nowrap}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
@@ -137,8 +147,8 @@ dialog img{width:100%;border:1px solid var(--line);border-radius:6px;background:
 <header>
   <div class="brand"><svg class="logo" viewBox="0 0 64 64" role="img" aria-label="Pathway Elective Lab logo: a dashed track tracing an island, with an X marking the spot"><path d="M21 6C30 4.5 39 5 45 7.5C49 13 50.5 20 53 26C57 33 55.5 41 57.5 48C54 54.5 46 57 38 56.5C30 57.5 23 59 17.5 57.5C13.5 56.5 11.5 53.5 12.5 50.5C16.5 47.5 15.5 43.5 14.5 39.5C13.5 31.5 15.5 24 14.5 17.5C14.5 11.5 17 8 21 6Z" fill="none" stroke="#000" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 5.2"/><path d="M28 24L40 36M40 24L28 36" stroke="#000" stroke-width="4" stroke-linecap="round"/></svg><h1>Pathway Elective Lab</h1></div>
   <p class="sub" id="ptitle">Map a pathway, see how it performs now, then test what a change would do. Works for RTT, diagnostic and cancer pathways.</p>
-  <nav><button data-tab="current" class="on">1 · Current state</button><button data-tab="whatif">2 · What if</button><button data-tab="process">3 · Process map</button></nav>
 </header>
+<nav aria-label="Pages"><button data-tab="current" class="on" aria-current="page"><span class="tn">1</span><span class="tt"><b>Current state</b><small>How the pathway runs now</small></span></button><button data-tab="whatif"><span class="tn">2</span><span class="tt"><b>What if</b><small>Test changes to the pathway</small></span></button><button data-tab="process"><span class="tn">3</span><span class="tt"><b>Process map</b><small>Admin and other processes</small></span></button></nav>
 <main>
 <section id="current" class="on">
   <p class="lede">Work down the page. Each step says what you’ll need. Results in step 6 update as you go. Nothing you type leaves this page.</p>
@@ -326,17 +336,16 @@ dialog img{width:100%;border:1px solid var(--line);border-radius:6px;background:
       <li>Press <b>Copy AI prompt</b> and paste it into your organisation’s approved AI tool on your own computer.</li>
       <li>Paste the AI’s reply into box B and press <b>Build process</b>.</li></ol>
       This page doesn’t read box A itself: it only uses it to make the prompt. Don’t include anything that could identify a patient.</div>
+    <div class="cover"><b>Try to cover, with rough figures:</b>
+      <ul><li>what comes in (referrals, letters, requests) and roughly how many a week or year</li>
+      <li>each step in order, who does it and roughly how many minutes it takes</li>
+      <li>how long things wait before each step, and why: staff busy, done in batches, or waiting for a patient, GP or another team</li>
+      <li>how many hours a week each team spends on this process</li>
+      <li>what often has to be redone or chased, and anything you think is wasted effort</li>
+      <li>steps only some items go through (for example “about a third need a phone call”)</li></ul></div>
     <div class="grid2">
       <div>
         <h3>A · In your own words</h3>
-        <p class="note" style="margin:0 0 6px">Rough figures are fine. Try to cover:</p>
-        <ul class="note" style="margin:0 0 8px;padding-left:20px">
-          <li>what comes in (referrals, letters, requests) and roughly how many a week</li>
-          <li>each step in order, who does it and roughly how many minutes it takes</li>
-          <li>how long things wait before each step, and why: staff busy, done in batches, or waiting for a patient, GP or another team</li>
-          <li>how many hours a week each team spends on this process</li>
-          <li>what often has to be redone or chased, and anything you think is wasted effort</li>
-          <li>steps only some items go through (e.g. “about a third need a phone call”)</li></ul>
         <textarea id="pFree" class="free" rows="11" placeholder="e.g. About 400 referrals a week arrive on eRS. A referral clerk checks and registers each one on PAS, about 5 minutes, usually the next day. A consultant vets them, 3 minutes each, but they sit for about 4 days…"></textarea>
         <div class="bar"><button class="b p" id="pCopyPrompt">Copy AI prompt</button><span class="note" id="pCopyMsg"></span></div>
       </div>
@@ -877,7 +886,7 @@ function renderLevers(){
     const c=A[n.id];
     if(n.type==='source')return `<div class="lv"><b>${esc(n.name)}</b><div class="lvg">${box(n,'demand','Referrals a week')}</div></div>`;
     return `<div class="lv"><b>${esc(n.name)}</b><div class="lvg">${box(n,'ses','Clinics or lists a week')}${box(n,'per','Patients per clinic')}${box(n,'wk','Weeks run a year',52)}${(c&&+c.dna)||+n.dna?box(n,'dna','DNA %',100):''}</div></div>`;}).join('');
-  $('#levers').insertAdjacentHTML('afterbegin',`<div class="lv"><b>Whole service: leave and cancellations</b><div class="lvg"><label><span class="t">Cancelled at short notice %</span><input type="number" min="0" max="50" step="0.5" id="lvCancel" value="${scn.cancel??CANC_DEF}"><small>today ${cur.cancel??CANC_DEF}</small></label><label><span class="t">When leave is taken</span><select id="lvSeason"><option value="nhs"${scn.season!=='even'?' selected':''}>Typical NHS year</option><option value="even"${scn.season==='even'?' selected':''}>Spread evenly</option></select><small>today ${cur.season==='even'?'spread evenly':'typical NHS year'}</small></label></div></div>`);
+  $('#levers').insertAdjacentHTML('afterbegin',`<div class="lv"><b>Whole service: leave and cancellations</b><div class="lvg"><label><span class="t">Cancelled at short notice %</span><input type="number" min="0" max="50" step="0.5" id="lvCancel" value="${scn.cancel??CANC_DEF}"><small>today ${cur.cancel??CANC_DEF}</small></label><label class="w2"><span class="t">When leave is taken</span><select id="lvSeason"><option value="nhs"${scn.season!=='even'?' selected':''}>Typical NHS year</option><option value="even"${scn.season==='even'?' selected':''}>Spread evenly</option></select><small>today ${cur.season==='even'?'spread evenly':'typical NHS year'}</small></label></div></div>`);
   $('#lvCancel').oninput=ev=>{scn.cancel=Math.min(50,Math.max(0,+ev.target.value||0));scnTouched=true;save();scheduleRun();};
   $('#lvSeason').onchange=ev=>{scn.season=ev.target.value;scnTouched=true;save();scheduleRun();};
   $$('#levers input[data-lid]').forEach(inp=>inp.oninput=()=>{const n=scn.nodes.find(x=>x.id===inp.dataset.lid);n[inp.dataset.lf]=+inp.value||0;scnTouched=true;save();if(view==='scn')render();scheduleRun();});
@@ -1463,7 +1472,7 @@ $$('[data-print]').forEach(b=>b.onclick=()=>{try{window.print();}catch(e){}});
 $('#expClose').onclick=()=>$('#exp').close();
 
 /* ---------- start (steps 1–2) ---------- */
-function renderTpls(){$('#tpls').innerHTML=Object.entries(TPL).map(([k,t])=>`<div class="tplw"><button class="tpl${k===tplKey?' on':''}" data-tpl="${k}"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></button>${STARTER[k]?`<button class="tplx" data-ex="${k}">Load example: ${esc(t.exdesc)}</button>`:''}</div>`).join('');
+function renderTpls(){$('#tpls').innerHTML=Object.entries(TPL).map(([k,t])=>`<div class="tplw"><button class="tpl${k===tplKey?' on':''}" data-tpl="${k}"><b>${esc(t.label)}</b><span>${esc(t.desc)}</span></button>${STARTER[k]?`<button class="tplx" data-ex="${k}">Load example: ${esc(t.exdesc)}</button>`:'<span class="tplx" aria-hidden="true" style="visibility:hidden">–</span>'}</div>`).join('');
   $$('[data-tpl]').forEach(b=>b.onclick=()=>{tplKey=b.dataset.tpl;const txt=STARTER[tplKey]||TPL[tplKey].dsl;$('#free').value='';$('#dsl').value=txt;freeTouched=dslTouched=false;loadText(txt,true);renderTpls();});
   $$('[data-ex]').forEach(b=>b.onclick=()=>{tplKey=b.dataset.ex;$('#free').value=TPL[tplKey].free;$('#dsl').value=TPL[tplKey].dsl;freeTouched=dslTouched=false;loadText(TPL[tplKey].dsl);renderTpls();});}
 const specKeyOf=name=>{if(!name)return '';const n=name.toLowerCase(),s=GD.specs.find(s=>s.name.toLowerCase()===n);if(s)return s.key;const e=SPECS_EXTRA.find(x=>x.toLowerCase()===n);return 'other:'+(e||name);};
@@ -1541,7 +1550,7 @@ const PVAL={yes:'Yes',needed:'Needed (rules, safety)',no:'No (waste)'};
 const PCOL={queue:'var(--amber)',batch:'#7c2e8f',external:'#8a8070',hands:'var(--blue)'};
 const PCOLL={queue:LIT['--amber'],batch:'#7c2e8f',external:'#8a8070',hands:LIT['--blue']};
 const DAYMIN=450; // a 7.5-hour working day
-const AUTO=new Set(['phone','letter','data','check','manual']);
+const AUTO=new Set(['phone','letter','data','check','manual']); // rule-based task kinds counted as candidates for automation or digital workflow
 const PEX={
 booking:{label:'Example: outpatient booking',desc:'Referral received to appointment letter sent.',text:`Process: Booking new outpatient appointments (illustrative)
 Items: referrals
@@ -1579,22 +1588,28 @@ const pid=()=>'p'+Math.random().toString(36).slice(2,8);
 function pParse(txt){
   const p={name:'Process',unit:'items',demand:0,backlog:0,roles:[],steps:[],ticks:{}},warn=[],byName={},roleOf=n=>{n=n.trim();let r=p.roles.find(x=>x.name.toLowerCase()===n.toLowerCase());if(!r){r={id:pid(),name:n,hours:0,rate:''};p.roles.push(r);}return r;};
   const backs=[];
-  String(txt||'').split('\n').forEach((raw,i)=>{const line=raw.trim().replace(/^[-*•]\s+/,'');if(!line||line.startsWith('#')||line.startsWith('```'))return;let m;
+  String(txt||'').split('\n').forEach((raw,i)=>{
+    // tolerate what AI tools add: bold, bullets, numbering, quotes, headings, trailing "# guess" notes
+    let line=raw.replace(/\s+#.*$/,'').replace(/\*\*|__|`/g,'').trim().replace(/^>\s*/,'').replace(/^#{1,6}\s+/,'').replace(/^(?:[-*•+]|\d+[.)])\s+/,'').trim();
+    if(!line||line.startsWith('#')||line.startsWith('|')||/^(?:-{3,}|={3,})$/.test(line))return;let m;
     if((m=line.match(/^process\s*:\s*(.+)$/i))){p.name=m[1].trim();return;}
     if((m=line.match(/^items\s*:\s*(.+)$/i))){p.unit=m[1].trim();return;}
-    if((m=line.match(/^demand\s*:\s*(\d+(?:\.\d+)?)/i))){p.demand=+m[1];return;}
+    if((m=line.match(/^demand\s*:\s*(\d[\d,]*(?:\.\d+)?)(.*)$/i))){let v=+m[1].replace(/,/g,'');const per=m[2].toLowerCase();if(/year|annum|annual/.test(per))v=v/52;else if(/month/.test(per))v=v*12/52;else if(/day/.test(per))v=v*5;p.demand=+v.toFixed(2);return;}
     if((m=line.match(/^in\s+process\s+now\s*:\s*(\d+)/i))){p.backlog=+m[1];return;}
-    if((m=line.match(/^role\s+(.+?)\s*:\s*(.*)$/i))){const r=roleOf(m[1]),s=m[2].toLowerCase();let mm;
+    if((m=line.match(/^role\s*:?\s+(.+?)\s*(?::|\s[–—-]\s)\s*(.*)$/i))){const r=roleOf(m[1]),s=m[2].toLowerCase();let mm;
       if((mm=s.match(/(\d+(?:\.\d+)?)\s*hours?/)))r.hours=+mm[1];if((mm=s.match(/£\s*(\d+(?:\.\d+)?)/)))r.rate=+mm[1];return;}
-    if((m=line.match(/^step\s+(.+?)\s*:\s*(.*)$/i))){const name=m[1].trim(),parts=m[2].split(','),st={id:pid(),name,role:'',mins:0,wait:0,why:'queue',share:100,rework:0,back:'',value:'needed',kind:'manual'};
+    if((m=line.match(/^step\b\s*(?:\d+\s*[:.)\-–—]?\s*)?(.*)$/i))&&m[1].trim()){let body=m[1].trim(),name,rest;
+      if((m=body.match(/^(.+?)\s*:\s*(.*)$/)))[name,rest]=[m[1],m[2]];else if((m=body.match(/^(.+?)\s+[–—-]\s+(.*)$/)))[name,rest]=[m[1],m[2]];else{const c=body.indexOf(',');[name,rest]=c>0?[body.slice(0,c),body.slice(c+1)]:[body,''];}
+      name=name.trim();const parts=rest.split(','),st={id:pid(),name,role:'',mins:0,wait:0,why:'queue',share:100,rework:0,back:'',value:'needed',kind:'manual'};
       parts.forEach((pt,k)=>{const t=pt.trim(),lt=t.toLowerCase();let mm;
         if(k===0&&!/\d/.test(t)){st.role=roleOf(t).id;return;}
-        if((mm=lt.match(/^(\d+(?:\.\d+)?)\s*min/))){st.mins=+mm[1];return;}
-        if((mm=lt.match(/^wait\s*(\d+(?:\.\d+)?)\s*(day|week)s?(?:\s*\((\w+)\))?/))){st.wait=+mm[1]*(mm[2]==='week'?5:1);if(mm[3]&&PWHY[mm[3]])st.why=mm[3];if(!st.wait)st.why='none';return;}
+        if((mm=lt.match(/^(?:about\s+|around\s+)?(\d+(?:\.\d+)?)\s*(min|hour|hr)/))){st.mins=+mm[1]*(mm[2]==='min'?1:60);return;}
+        if((mm=lt.match(/^wait\s*:?\s*(?:of\s+|about\s+|around\s+)?(\d+(?:\.\d+)?)(?:\s*(?:-|–|to)\s*(\d+(?:\.\d+)?))?\s*(?:working\s+|calendar\s+|business\s+)?(day|week|month)s?(.*)$/))){const v=mm[2]?(+mm[1]+ +mm[2])/2:+mm[1];st.wait=+(v*(mm[3]==='week'?5:mm[3]==='month'?21:1)).toFixed(1);const w=(mm[4].match(/queue|batch|external|none/)||[])[0];if(w)st.why=w;if(!st.wait)st.why='none';return;}
+        if((mm=lt.match(/^no\s+wait/))){st.wait=0;st.why='none';return;}
         if((mm=lt.match(/^(\d+(?:\.\d+)?)\s*%\s*of/))){st.share=+mm[1];return;}
-        if((mm=t.match(/^redo\s*(\d+(?:\.\d+)?)\s*%(?:\s*back\s*to\s*(.+))?$/i))){st.rework=+mm[1];if(mm[2])backs.push([st,mm[2].trim()]);return;}
-        if((mm=lt.match(/^value\s*(yes|needed|no)/))){st.value=mm[1];return;}
-        if((mm=lt.match(/^kind\s*(\w+)/))){if(PKIND[mm[1]])st.kind=mm[1];return;}
+        if((mm=t.match(/^(?:redo|redone)\s*:?\s*(\d+(?:\.\d+)?)\s*%(?:\s*(?:back\s*)?(?:to|from)\s*(.+))?$/i))){st.rework=+mm[1];if(mm[2])backs.push([st,mm[2].trim()]);return;}
+        if((mm=lt.match(/^value\s*:?\s*(yes|needed|no)/))){st.value=mm[1];return;}
+        if((mm=lt.match(/^kind\s*:?\s*(\w+)/))){if(PKIND[mm[1]])st.kind=mm[1];return;}
         if(t)warn.push(`Step “${name}”: “${t}” wasn’t understood`);});
       if(!st.role)st.role=(p.roles[0]||roleOf('Admin team')).id;
       p.steps.push(st);byName[name.toLowerCase()]=st;return;}
@@ -1622,6 +1637,17 @@ Rules:
 - List steps in the order they happen. One line per step.
 - why: queue = waiting for staff to get to it; batch = done in batches (e.g. letters printed twice a week); external = waiting for the patient, GP or another team; none = no wait.
 - value: yes = the patient would value it; needed = required by rules or for safety; no = adds nothing (rework, chasing, duplicate checks).
+- Give demand per week. If I give a yearly or monthly figure, convert it (e.g. 400 a year = 8 per week).
+- Waits are in working days (a week = 5 working days).
+- Plain text only: no bold, bullets, numbering, tables, headings or code blocks. Every role line starts with "Role" and every step line starts with "Step".
+
+Example of the layout:
+Process: Repeat prescription requests
+Items: requests
+Demand: 150 per week
+Role Pharmacy technician: 30 hours per week
+Step Log request: Pharmacy technician, 3 minutes, wait 1 days (queue), value needed, kind data
+Step Phone patient to check details: Pharmacy technician, 6 minutes, wait 2 days (queue), 40% of items, value needed, kind phone, redo 10% back to Log request
 
 My process:
 `;
@@ -1660,7 +1686,12 @@ function pIdeas(p,A){const I=[],nm=s=>`“${s.name}”`,rn=id=>(p.roles.find(r=>
     if(+s.rework>0)I.push({key:'rft:'+s.id,title:`Get it right first time at ${nm(s)}`,why:`${s.rework}% of items are redone${s.back?` from “${(p.steps.find(y=>y.id===s.back)||{}).name||''}”`:''}: that’s failure demand.`,assume:`Shows the full prize if nothing is redone; halving it gives about half.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t)t.rework=0;}});
     if(s.why==='batch'&&+s.wait>=1)I.push({key:'daily:'+s.id,title:`Do ${nm(s)} every day, not in batches`,why:`Items wait about ${+s.wait} working days for the next batch.`,assume:`Done daily, the wait falls to half a day.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t){t.wait=0.5;}}});
     if(s.why==='external'&&+s.wait>=2)I.push({key:'ext:'+s.id,title:`Shorten the wait for others at ${nm(s)}`,why:`${+s.wait} working days waiting for someone outside the team.`,assume:`Assumes text reminders, online forms or agreed reply times halve the wait. Check against your own experience.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t)t.wait=+t.wait/2;}});
-    if(AUTO.has(s.kind)&&s.value!=='yes'&&(x.hours>=2||(+s.wait>=1&&s.why!=='external')))I.push({key:'auto:'+s.id,title:`Automate ${nm(s)}`,why:`${PKIND[s.kind]} that follows rules: a good candidate for digital letters, self-booking, speech recognition or robotic process automation.`,assume:`A system does the work; staff handle exceptions (10% of today’s time) and the wait falls to same day.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t){t.mins=+t.mins*0.1;t.wait=Math.min(+t.wait,0.2);t.why=t.wait>0?t.why:'none';}}});});
+    const AT={phone:[`Replace ${nm(s)} with texts or online self-service`,`Phone calls that follow a script: good candidates for text messages, online booking or automatic reminders.`],
+      letter:[`Send ${nm(s)} digitally`,`Letters and emails that follow a template: good candidates for digital letters (for example through the NHS App) or automatic generation.`],
+      data:[`Automate ${nm(s)}`,`Typing or data entry that follows rules: a good candidate for system integration, speech recognition or robotic process automation.`],
+      manual:[`Automate or simplify ${nm(s)}`,`A manual task: check whether a system could do it, or whether it is needed at all.`]}[s.kind];
+    if(AT&&s.value!=='yes'&&(x.hours>=2||(+s.wait>=1&&s.why!=='external')))I.push({key:'auto:'+s.id,title:AT[0],why:AT[1],assume:`A system does the work; staff handle exceptions (10% of today’s time) and the wait falls to same day.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t){t.mins=+t.mins*0.1;t.wait=Math.min(+t.wait,0.2);t.why=t.wait>0?t.why:'none';}}});
+    if(s.kind==='check'&&+s.wait>=1&&s.why!=='external')I.push({key:'flow:'+s.id,title:`Move ${nm(s)} to an electronic workflow`,why:`Checking or sign-off passed around on paper or by email: an electronic workflow with e-signature and automatic reminders cuts the time it sits waiting.`,assume:`The check itself takes as long as now; the wait halves${s.why==='batch'?' and the batch becomes daily':''}.`,mod:q=>{const t=q.steps.find(y=>y.id===s.id);if(t)t.wait=t.why==='batch'?Math.min(0.5,+t.wait):+t.wait/2;}});});
   Object.values(A.roles).forEach(R=>{if(R.util>0.85&&R.load>0){const need=Math.ceil(R.load/0.8);I.push({key:'hours:'+R.r.id,add:need-R.r.hours,title:`Give ${rn(R.r.id)} ${need-R.r.hours} more hours a week`,why:`${rn(R.r.id)} is ${Math.round(R.util*100)}% busy, so work queues build up${R.util>1?' and the backlog grows':''}.`,assume:`Brings them to 80% busy. Queue waits shrink as the team gets less busy.`,mod:q=>{const t=q.roles.find(y=>y.id===R.r.id);if(t)t.hours=need;}});}});
   I.forEach(i=>{const q=clone(p);i.mod(q);const B=pAnalyse(q,A);i.days=A.lead-B.lead;i.hrs=A.hours-B.hours;i.cost=A.cost-B.cost;i.dUtil=B.umax;});
   I.forEach(i=>{i.fix=A.umax>1&&i.dUtil<=1;if(i.fix)i.why+=' This stops the work waiting from growing.';});
@@ -1669,8 +1700,8 @@ function pIdeas(p,A){const I=[],nm=s=>`“${s.name}”`,rn=id=>(p.roles.find(r=>
 const f1=v=>v>=10?Math.round(v).toLocaleString('en-GB'):(+v.toFixed(1)).toString();
 const daysTxt=v=>`${f1(v)} working day${Math.abs(v-1)<0.05?'':'s'}`;
 function pMapSVG(p,P,lit){
-  const R=p.roles,S=p.steps,BW=158,BH=64,CG=46,LW=128,LH=104,TOP=lit?70:40,cols=S.length,W=LW+20+cols*(BW+CG),H=TOP+Math.max(1,R.length)*LH+20;
-  const lane=id=>Math.max(0,R.findIndex(r=>r.id===id)),X=k=>LW+20+k*(BW+CG),Y=id=>TOP+lane(id)*LH+(LH-BH)/2;
+  const R=p.roles,S=p.steps,BW=162,BH=76,CG=50,LW=140,LH=112,TOP=lit?70:40,cols=S.length,W=LW+CG+cols*(BW+CG),H=TOP+Math.max(1,R.length)*LH+20;
+  const lane=id=>Math.max(0,R.findIndex(r=>r.id===id)),X=k=>LW+CG+k*(BW+CG),Y=id=>TOP+lane(id)*LH+(LH-BH)/2;
   let h=lit?`<rect width="${W}" height="${H}" fill="${P.bg}"/><text x="20" y="40" font-size="24" font-weight="700" fill="${P.ink}">${esc(p.name)}</text>`:'';
   h+=`<defs><marker id="pa${lit?'L':''}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${P.muted}"/></marker><marker id="pr${lit?'L':''}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0L10,5L0,10z" fill="${P.red}"/></marker></defs>`;
   R.forEach((r,i)=>{const y=TOP+i*LH;h+=`<rect x="0" y="${y}" width="${W}" height="${LH}" fill="${i%2?P.panel:P.card}" opacity=".6"/><line x1="0" x2="${W}" y1="${y}" y2="${y}" stroke="${P.line}"/>`;
@@ -1689,7 +1720,7 @@ function pMapSVG(p,P,lit){
   S.forEach((s,k)=>{const x=X(k),y=Y(s.role),waste=s.value==='no',part=+s.share<100;
     h+=`<g data-pstep="${esc(s.id)}"><rect x="${x}" y="${y}" width="${BW}" height="${BH}" rx="8" fill="${P.node}" stroke="${waste?P.red:P.muted}" stroke-width="${waste?2:1.3}" ${part?'stroke-dasharray="5 3"':''}/>`;
     if(s.value==='yes')h+=`<rect x="${x}" y="${y}" width="5" height="${BH}" rx="2" fill="${P.blue}"/>`;
-    wrap(s.name,21).slice(0,2).forEach((l,j)=>h+=`<text x="${x+11}" y="${y+19+j*15}" font-size="12.5" font-weight="700" fill="${P.ink}">${esc(l)}</text>`);
+    wrap(s.name,22).slice(0,3).forEach((l,j)=>h+=`<text x="${x+11}" y="${y+18+j*15}" font-size="12.5" font-weight="700" fill="${P.ink}">${esc(l)}</text>`);
     h+=`<text x="${x+11}" y="${y+BH-9}" font-size="11" fill="${P.muted}">${esc((PKIND[s.kind]||'').split(' ')[0])} · ${f1(+s.mins)} min${part?` · ${f1(+s.share)}%`:''}${waste?' · waste':''}</text><title>${esc(s.name)}</title></g>`;});
   return {h,W,H};
 }
@@ -1715,7 +1746,7 @@ function pRenderEditors(){
   $('#pRoles').innerHTML=`<thead><tr><th>Role or team</th><th>Hours a week on this process</th><th>Cost per hour, £ (optional)</th><th></th></tr></thead><tbody>${proc.roles.map(r=>`<tr><td><input data-pr="${esc(r.id)}" data-pf="name" value="${esc(r.name)}" aria-label="Role name"></td><td><input type="number" min="0" data-pr="${esc(r.id)}" data-pf="hours" value="${r.hours}" aria-label="${esc(r.name)}: hours a week"></td><td><input type="number" min="0" step="0.5" data-pr="${esc(r.id)}" data-pf="rate" value="${r.rate}" placeholder="optional" aria-label="${esc(r.name)}: cost per hour"></td><td><button class="b" data-prdel="${esc(r.id)}" aria-label="Remove ${esc(r.name)}">✕</button></td></tr>`).join('')}</tbody>`;
   const whyO=Object.entries(PWHY).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''),valO=Object.entries(PVAL).map(([k,v])=>`<option value="${k}">${v}</option>`).join(''),kindO=Object.entries(PKIND).map(([k,v])=>`<option value="${k}">${v}</option>`).join('');
   $('#pSteps').innerHTML=`<thead><tr><th>#</th><th>Step</th><th>Who does it</th><th>Hands-on minutes per item</th><th>Wait before it (working days)</th><th>Why the wait</th><th>Share of items (%)</th><th>Redone (%)</th><th>Redone from</th><th>Would the patient value it?</th><th>Kind of task</th><th></th></tr></thead><tbody>${proc.steps.map((s,k)=>{const backO=`<option value="">This step</option>`+proc.steps.slice(0,k).map(y=>`<option value="${esc(y.id)}">${esc(y.name)}</option>`).join('');
-    return `<tr><td>${k+1}</td><td><input data-ps="${esc(s.id)}" data-pf="name" value="${esc(s.name)}" aria-label="Step ${k+1} name" style="min-width:12em"></td><td><select data-ps="${esc(s.id)}" data-pf="role" aria-label="${esc(s.name)}: who">${sel(ro,s.role)}</select></td>
+    return `<tr><td>${k+1}</td><td><input data-ps="${esc(s.id)}" data-pf="name" value="${esc(s.name)}" aria-label="Step ${k+1} name"></td><td><select data-ps="${esc(s.id)}" data-pf="role" aria-label="${esc(s.name)}: who">${sel(ro,s.role)}</select></td>
     <td><input type="number" min="0" step="0.5" data-ps="${esc(s.id)}" data-pf="mins" value="${s.mins}" aria-label="${esc(s.name)}: minutes"></td><td><input type="number" min="0" step="0.5" data-ps="${esc(s.id)}" data-pf="wait" value="${s.wait}" aria-label="${esc(s.name)}: wait days"></td>
     <td><select data-ps="${esc(s.id)}" data-pf="why" aria-label="${esc(s.name)}: why the wait">${sel(whyO,s.why)}</select></td><td><input type="number" min="0" max="100" data-ps="${esc(s.id)}" data-pf="share" value="${s.share}" aria-label="${esc(s.name)}: share of items"></td>
     <td><input type="number" min="0" max="90" data-ps="${esc(s.id)}" data-pf="rework" value="${s.rework}" aria-label="${esc(s.name)}: redone percent"></td><td><select data-ps="${esc(s.id)}" data-pf="back" aria-label="${esc(s.name)}: redone from">${sel(backO,s.back)}</select></td>
@@ -1739,7 +1770,7 @@ function pRenderResults(){
   const roleRows=Object.values(A.roles).map(R=>{const c=R.util>1?'var(--red)':R.util>=0.85?'var(--amber)':'inherit';return `<tr><td>${esc(R.r.name)}</td><td>${f1(R.load)}</td><td>${f1(R.r.hours)}</td><td><span style="color:${c};font-weight:600">${Math.round(R.util*100)}%${R.util>1?' · can’t keep up':R.util>=0.85?' · very busy':''}</span></td></tr>`;}).join('');
   const sent=[];
   sent.push(`Each ${u.replace(/s$/,'')} takes about <b>${daysTxt(A.lead)}</b> from start to finish, but only <b>${f1(A.touch)} minutes</b> of that is hands-on work (${A.eff<0.01?'under 1':Math.round(A.eff*100)}% of the time). ${waitT>0?`Most of the rest is spent ${whyName[top[0]]} (${f1(top[1])} days, ${pcT(top[1])}).`:''}`);
-  if(A.umax>1)sent.push(`<b>${esc(A.worst.r.name)}</b> needs ${f1(A.worst.load)} hours a week but has ${f1(A.worst.r.hours)}, so the work waiting grows by about ${Math.round(A.growth)} ${u} a week${p.backlog?` on top of the ${Math.round(p.backlog)} part-way through now`:''}.`);
+  if(A.umax>1)sent.push(`<b>${esc(A.worst.r.name)}</b> needs ${f1(A.worst.load)} hours a week but has ${f1(A.worst.r.hours)}, so the work waiting grows by about ${Math.round(A.growth)<=1?'1 '+u.replace(/s$/,''):Math.round(A.growth)+' '+u} a week${p.backlog?` on top of the ${Math.round(p.backlog)} part-way through now`:''}.`);
   else if(A.umax>=0.85)sent.push(`<b>${esc(A.worst.r.name)}</b> is ${Math.round(A.umax*100)}% busy: queues build up quickly whenever demand rises or staff are away.`);
   if(A.reworkH>0.1)sent.push(`Redoing work takes ${f1(A.reworkH)} staff hours a week (${Math.round(100*A.reworkH/Math.max(0.01,A.hours))}% of the time spent) and adds ${f1(A.reworkD)} days per item.`);
   if(A.wasteH>0.1||A.wasteD>0.05)sent.push(`Steps marked as waste take ${f1(A.wasteH)} hours a week and ${f1(A.wasteD)} days per item.`);
@@ -1775,7 +1806,8 @@ function pRenderWith(A,I){const p=proc,on=I.filter(i=>p.ticks[i.key]);if(!on.len
    <div class="ptl" id="pBarsWith"></div>
    <p class="note">Ideas are combined in the order listed. Where two change the same step, the later one applies on top. Queue waits are assumed to be half down to how busy the team is, which changes with workload, and half fixed (priorities, rotas). That is an estimate: check it against what you see.</p>`;
   pDrawBars($('#pBarsWith'),A,B);}
-function pLoad(txt){const {p,warn}=pParse(txt);if(!p.steps.length){pNote('No steps found. Each step needs a line starting “Step”.');return false;}
+function pLoad(txt){const {p,warn}=pParse(txt);if(!p.steps.length){
+  pNote(/turn my description/i.test(txt)?'This looks like the prompt itself. Paste the prompt into your AI tool, then paste the AI’s reply here.':!String(txt||'').trim()?'Paste the AI’s reply into box B first.':'No steps found. Each step needs its own line starting with “Step”. If your AI tool replied with a table or a different layout, ask it to “reply in plain text using exactly the format given”.');return false;}
   proc=pClean(p);pSave();pRenderHeader();pRenderEditors();pRenderResults();pNote(warn.length?warn.slice(0,3).join(' · '):`Built “${proc.name}”: ${proc.steps.length} steps, ${proc.roles.length} roles.`);return true;}
 function pInit(){
   if(!proc){try{const s=JSON.parse(localStorage.getItem('pel_proc1')||'null');if(s&&Array.isArray(s.steps))proc=pClean(s);}catch(e){}}
@@ -1795,7 +1827,7 @@ $('#pMapPng').onclick=()=>{if(!proc.steps.length)return;const o=pMapSVG(proc,PLI
 
 /* ---------- tabs & boot ---------- */
 function showTab(t){document.body.classList.toggle('wi-on',t==='whatif');setView(t==='whatif'?'scn':'cur');
-  $$('nav button').forEach(x=>x.classList.toggle('on',x.dataset.tab===t));$$('main section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='whatif')renderLevers();const pt=$('#ptitle');if(t==='process'){if(pt.dataset.keep==null)pt.dataset.keep=pt.textContent;pt.textContent=proc?proc.name:'Process map';pRenderResults();}else if(pt.dataset.keep!=null){pt.textContent=pt.dataset.keep;delete pt.dataset.keep;}}
+  $$('nav button').forEach(x=>{x.classList.toggle('on',x.dataset.tab===t);if(x.dataset.tab===t)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current');});window.scrollTo({top:0});$$('main section').forEach(s=>s.classList.toggle('on',s.id===t));if(t==='whatif')renderLevers();const pt=$('#ptitle');if(t==='process'){if(pt.dataset.keep==null)pt.dataset.keep=pt.textContent;pt.textContent=proc?proc.name:'Process map';pRenderResults();}else if(pt.dataset.keep!=null){pt.textContent=pt.dataset.keep;delete pt.dataset.keep;}}
 $$('nav button').forEach(b=>b.onclick=()=>showTab(b.dataset.tab));
 try{const s=JSON.parse(localStorage.getItem('pfl5')||'null');if(s&&s.cur&&s.scn){cur=clean(s.cur);scn=clean(s.scn);curVer=s.curVer||0;scnBase=s.scnBase||0;tplKey=s.tplKey||tplKey;scnTouched=!!s.scnTouched;}}catch(e){cur=null;}
 try{pInit();}catch(e){console.error(e);}
